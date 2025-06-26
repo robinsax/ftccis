@@ -1,0 +1,166 @@
+@use "sass:color";
+
+.email-optin-widget h1,
+.email-optin-widget h2,
+.email-optin-widget h3,
+.email-optin-widget h4,
+.email-optin-widget h5,
+.email-optin-widget h6 {
+    margin-top: 0;
+}
+
+.email-optin-widget form {
+    text-align: center;
+    @include bp(sm) {
+        text-align: left;
+        display: flex;
+    }
+}
+
+.email-optin-widget input[type="email"] {
+    width: 100%;
+    background-color: $tertiary-color;
+    &:focus {
+        border-left: 3px solid $active-color;
+    }
+    @include bp(sm) {
+        width: calc(100% - 20rem);
+        flex: 3;
+    }
+}
+
+.email-optin-widget button[type="submit"] {
+    width: 100%;
+    @include bp(sm) {
+        flex: 1;
+    }
+}
+
+.email-optin-widget--box .fa-envelope {
+    display: none; // not on mobile; I know this is a hack.
+    color: white;
+    float: left;
+    padding-right: 1.5rem;
+    margin-top: -($phi - 1) + rem;
+    opacity: 0.3;
+    @include bp(sm) {
+        display: inline;
+    }
+}
+
+.email-optin-widget--box {
+    color: $secondary-color;
+    background-color: color.adjust($fallback-tertiary-color, $lightness: 10, $space: hsl);
+    padding: 2rem;
+    border: 4px solid $tertiary-color;
+}
+
+.email-optin-widget--box h2 {
+    color: $secondary-color;
+}
+
+.email-optin-widget--box input[type="email"] {
+    color: $secondary-color;
+    border: 0;
+}
+
+.email-optin-widget--box button[type="submit"] {
+    font-family: $interface-font-stack;
+}
+
+.email-optin-widget--box button[type="submit"] .fas {
+    color: white;
+    opacity: 0.5;
+}
+
+.email-optin-widget--bar h1,
+.email-optin-widget--bar h2,
+.email-optin-widget--bar h3,
+.email-optin-widget--bar h4,
+.email-optin-widget--bar h5,
+.email-optin-widget--bar h6 {
+    font-family: $text-font-stack;
+    font-style: italic;
+    color: $butler-color;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.email-optin-widget--bar {
+    padding: 2rem 0;
+}
+
+.email-optin-widget input[type="email"] {
+    font-family: $interface-font-stack;
+    border: 0;
+}
+
+.email-optin-widget button[type="submit"] {
+    font-family: $interface-font-stack;
+    box-shadow: none;
+    line-height: 1;
+}
+
+/* SUBSCRIPTION & MEMBERSHIP STYLES */
+/* ================================= */
+
+.notification-area {
+    display: none;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    background-color: #99ea02;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.billing-cancel .notification-area {
+    background-color: #ccc;
+}
+
+.message-success,
+.message-error {
+    display: none;
+}
+
+.message-error,
+[data-members-error] {
+    color: red;
+}
+
+.message-success {
+    color: green;
+}
+
+.loading button span,
+.error button span,
+.success button span {
+    display: none;
+}
+
+.loading button::after {
+    content: "Loading...";
+}
+
+.error button::after {
+    content: "Error :(";
+}
+
+.success button::after {
+    content: "Success :)";
+}
+
+.success ~ .message-success,
+.invalid ~ .message-error,
+.error ~ .message-error {
+    display: block;
+}
+
+.email-optin-widget--welcome-mat {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+}

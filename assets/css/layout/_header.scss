@@ -1,0 +1,148 @@
+// side header applies to video header, main header, and (not used) content header
+.site-navigation {
+  border-top: 3px solid var(--background-color, $bg-color);
+  border-bottom: 3px solid var(--background-color, $bg-color);
+}
+
+// Main header is the normal banner and logo and nav header
+// shows everywhere except homepage
+.main-header .container {
+  background: none;
+}
+
+.main-header__logo {
+  text-align: center;
+  background: none;
+
+  /* max-height: 10em; */
+  /* padding: 1em; */
+
+  img {
+    max-height: 10em;
+    border-radius: 100%;
+  }
+}
+
+
+
+// Hold on to your hats, folks! (And buy some more mobile data...)
+.video-header {
+  width: 100dvw;
+
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  grid-area: main;
+  z-index: -1;
+}
+
+.video-header video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  z-index: 0;
+
+  height: 100vmin;
+  width: 100svw;
+}
+
+body:has(.video-header) .site-navigation {
+  box-shadow: 0 0 1em 0 #000;
+  z-index: 2;
+  opacity: 0.75;
+  width: 100%;
+  grid-area: nav;
+
+  position: relative;
+
+  @include bp(lg) {
+    position: fixed;
+  }
+
+  @include bp(mbl) {
+    /* margin-top: 100vw; */
+  }
+
+  &::before {
+    @include bp(mbl) {
+      content: "";
+      width: 100dvw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      top: calc(-100vh + 3em);
+      top: -100vmin;
+      z-index: -1;
+    }
+  }
+}
+
+.video-header__logo {
+  margin-top: 1em;
+  @extend .main-header__logo;
+  object-fit: cover;
+  opacity: 1;
+
+  img {
+    max-width: 27%;
+
+    @include bp(md) {
+      max-height: 10em;
+    }
+  }
+}
+
+
+html:has(.video-header),
+body:has(.video-header) {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body:has(.video-header) main {
+  grid-area: left-sidebar / main / right-sidebar;
+  background: var(--background-color);
+
+  position: relative;
+  max-width: 100vw;
+
+  @include bp(lg) {
+    margin-top: 100vh;
+  }
+
+  &::before {
+    @include bp(lg) {
+      content: "";
+      width: 100svw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      top: -100vh;
+      z-index: 0;
+    }
+  }
+}
+
+body:has(.video-header) .site-footer {
+  max-width: 100dvw;
+  z-index: 2;
+  position: relative;
+  background: var(--background-color);
+  grid-area: left-footer / footer / right-footer;
+  margin-top: 0;
+
+  .container {
+    margin: 0 auto;
+    padding: 1em 0;
+  }
+}
+
+body:has(.video-header) .homepage-content {
+  z-index: 3;
+  position: relative;
+}

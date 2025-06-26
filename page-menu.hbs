@@ -1,0 +1,16 @@
+{{!< default}}
+    <strong><a
+            id="page-menu-close-button"
+            class="nav-close-button"
+            href="/"
+            onclick="return document.referrer?history.back():window.location.href=&quot;/&quot;,!1"
+            aria-label="Close menu (back)"
+            >[X] CLOSE MENU</a></strong>
+        {{#page}}
+            <div class="container">
+                <h1>{{title}}</h1>
+                <main>
+                    {{content}}
+                </main>
+            </div>
+        {{/page}}

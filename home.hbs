@@ -1,0 +1,42 @@
+{{!< default}}
+
+{{>welcome-mat}}
+
+<main class="content post-list" id="content">
+<article class="homepage-content">
+
+{{#get "pages" slug="home" as |intro|}}
+    {{#intro}}
+      <div class="container">
+
+		  {{#if @custom.video_header}}
+			  {{#if @site.icon}}
+			    <div class="video-header__logo mt0">
+			      <a href="{{@site.url}}">
+			        <img src="{{img_url @site.icon}}" srcset="{{img_url @site.icon format="avif" size="xxs"}} 200w {{img_url @site.icon format="avif" size="xs"}} 400w {{img_url @site.icon format="avif" size="s"}} 600w" alt="{{@site.title}} Logo" />
+			      </a>
+			    </div>
+			  {{else}}
+			  <div class="video-header__text-container">
+			    <h1 class="video-header__blog-title">
+			      <a href="{{@site.url}}">{{@site.title}}</a>
+			    </h1>
+			    <h3 class="video-header__blog-description">
+			      {{@site.description}}
+			    </h3>
+			  </div>
+			  {{/if}}
+		  {{/if}}
+
+		{{content}}
+		</div>
+    {{/intro}}
+{{/get}}
+</article>
+ {{!#get "posts"}}
+    {{!-- The tag below includes the post loop - partials/loop.hbs --}}
+    {{!#foreach posts}}
+	    {{!> post-teaser}}
+    {{!/foreach}}
+</main>
+{{!/get}}

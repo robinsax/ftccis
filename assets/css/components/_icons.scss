@@ -1,0 +1,6 @@
+.end-mark::after {
+  content: "❦";
+  position: relative;
+  bottom: 0.02rem;
+  color: $secondary-color;
+}

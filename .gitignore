@@ -1,0 +1,4 @@
+.env
+.jj
+*.zip
+.deploy/*

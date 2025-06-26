@@ -1,0 +1,14 @@
+// DEFER.SCSS
+// ----------
+// Where you get to do fancy things without affecting performance.
+//
+// This file gets loaded after the DOM is complete, using JS. It should contain
+// things that are below the fold and/or ornamental.
+
+// Import fontawesome.
+/* @import 'vendor/fontawesome/fontawesome.scss'; */
+/* @import 'vendor/fontawesome/regular.scss'; */
+/* @import 'vendor/fontawesome/solid.scss'; */
+/* @import 'vendor/fontawesome/brands.scss'; */
+
+// This is a good place to put @font-face declarations if you’re using webfonts.

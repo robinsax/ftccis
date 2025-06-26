@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="container">
+  {{#if @site.secondary_navigation}}
+    <nav class="site-footer__navigation">
+      {{navigation type="secondary"}}
+    </nav>
+  {{/if}}
+  <br>
+  <small class="site-footer__attribution">
+
+    <span class="site-footer__attribution--copyright">
+      &copy; {{date format="YYYY"}}
+      <a href="{{@site.url}}/">{{@site.title}}</a>
+    </span>&ensp;
+
+    <span class="site-footer__attribution--ghost">
+      Published with <a href="https://ghost.org">Ghost</a> &
+    </span>
+    <span class="site-footer__attribution--theme-author">
+      <a href="https://creativemarket.com/Curiositry/">Third Sector</a>
+    </span>&ensp;
+  </small>
+  <br>
+  </div>
+</footer>
+<section hidden class="page-menu hidden">
+    <strong><a
+            id="inline-menu-close-button"
+            class="nav-close-button"
+            href="#!"
+            aria-label="Close menu (back)"
+            >[X] CLOSE MENU</a></strong>
+    {{#get "pages" slug="menu" as |menu_page|}}
+        {{#menu_page}}
+        <div class="container">
+            <h1>{{title}}</h1>
+            <section>
+                {{content}}
+            </section>
+        </div>
+        {{/menu_page}}
+    {{/get}}
+</section>

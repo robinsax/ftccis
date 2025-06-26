@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+  {{! Document Settings }}
+  <meta charset="utf-8" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {{! Makes IE support useful HTML5/CSS3 features }}
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  {{! Page Meta }}
+  <title>{{meta_title}}{{#is "post, page"}} — {{@site.title}}{{/is}}</title>
+
+  {{! Styles }}
+  <link rel="stylesheet" type="text/css" href="{{asset "css/main.min.css"}}" />
+
+  {{#if @custom.background_color}}<style>:root {--background-color: {{@custom.background_color}}</style>{{/if}}
+  {{! Ghost outputs important stuff with this tag }}
+  {{ghost_head}}
+</head>
+<body class="{{body_class}} has-{{#match @custom.header_font "Elegant serif"}}serif{{else match @custom.header_font "Modern sans-serif"}}sans{{else}}mono{{/match}}-header has-{{#match @custom.text_font "Elegant serif"}}serif{{else match @custom.text_font "Modern sans-serif"}}sans{{else}}mono{{/match}}-text{{#if @custom.dropcaps}} dropcap{{/if}}" id="body">
+
+
+  {{#is "home"}}
+      {{#if @custom.video_header}}
+          {{> video-header}}
+      {{else}}
+		  <div class="wrapper">
+          {{> main-header}}
+      {{/if}}
+  {{else}}
+	  <div class="wrapper">
+      {{> main-header}}
+  {{/is}}
+
+  {{! Everything else gets inserted here }}
+  {{{body}}}
+
+  {{#if @custom.sidebar}}
+    {{#get "pages" filter="tag:hash-sidebar-item" as |sidebar_sections|}}
+  <aside class="full-width sidebar">
+        {{#foreach sidebar_sections}}
+            <section>
+                <h3>{{title}}</h3>
+                {{content}}
+            </section>
+        {{else}}
+            <!--PAGES tagged #sidebar-item show up here
+        {{/foreach}}
+  </aside>
+    {{/get}}
+  {{/if}}
+
+  {{! Site Footer }}
+  {{> footer}}
+
+  <script>
+    var cb = function() {
+      var l = document.createElement('link'); l.rel = 'stylesheet';
+      l.href = '{{asset "css/defer.min.css"}}';
+      var h = document.getElementsByTagName('head')[0];
+      h.parentNode.insertBefore(l, h);
+    };
+    var raf = requestAnimationFrame || mozRequestAnimationFrame ||
+        webkitRequestAnimationFrame || msRequestAnimationFrame;
+    if (raf) raf(cb);
+    else window.addEventListener('load', cb);
+  </script>
+
+  <script async src="{{asset "js/index.js"}}"></script>
+
+  <!-- Load pages on mouse hover so they feel instant -->
+<!--  <script defer src="//instant.page/5.2.0" type="module" integrity="sha384-jnZyxPjiipYXnSU0ygqeac2q7CVYMbh84q0uHVRRxEtvFPiQYbXWUorga2aqZJ0z"></script> -->
+  <script src="{{asset "js/instantpage-5.2.0.js"}} type="module" defer></script>
+
+
+  {{! Ghost outputs important scripts with this, including the the content for the code injection pane }}
+  {{ghost_foot}}
+
+{{! end wrapper }}
+</div>
+</body>
+</html>

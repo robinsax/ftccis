@@ -1,0 +1,232 @@
+@use "sass:color";
+@use "sass:math";
+@use "sass:meta";
+
+// VARIABLES
+// ---------
+// Here we find variables for the theme colours, font stacks, and more
+
+// COLOURS
+// The web’s default colours are pretty OK, so we'll mostly use them.
+
+// For links and so on
+/* $interactive-color: #006688; */
+$fallback-interactive-color: maroon;
+$interactive-color: var(--interactive-color, $fallback-interactive-color);
+/* $active-color: #ff4b33; */
+$fallback-active-color: color.adjust(maroon, $lightness: -15, $space: hsl);
+$active-color: var(--active-color, $fallback-active-color);
+// $interactive-color: mix(#ff5335, black, 90);
+// $active-color: #ff5335;
+
+// The three main colours
+$fallback-primary-color: #133308;
+$primary-color: var(--primary-color, $fallback-primary-color);
+$fallback-secondary-color: #775533;
+$secondary-color: var(--secondary-color, $fallback-secondary-color);
+$fallback-tertiary-color: #aab98a;
+$tertiary-color: var(--tertiary-color, $fallback-tertiary-color);
+// $primary-color: #152a38;
+// $secondary-color: #29435c;
+// $tertiary-color: #d1d4c9;
+// $primary-color: #000;
+// $secondary-color: maroon;
+// $tertiary-color: rgb(245, 238, 222);
+
+$c1: $primary-color;
+$c2: $secondary-color;
+$c3: $tertiary-color;
+
+// Butler colour is for small interface elements.
+// Classy and understated, with a napkin over the arm and a british accent...
+$fallback-butler-color: #ccc;
+$butler-color: "var(--butler-color, #{$fallback-butler-color})";
+
+
+// Off-white background color
+$fallback-bg-color: #fdfdfd;
+$bg-color: var(--background-color, $fallback-bg-color);
+
+// Some nice default font stacks for serif body text,
+// interface elements like menues and so on, headers, and code.
+$text-font-stack: "Source Serif Pro", "Charter", "Georgia", serif;
+$interface-font-stack: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", "Roboto", "Oxygen", "Ubuntu", "Helvetica Neue", sans-serif;
+/* $header-font-stack: $text-font-stack; */
+$mono-font-stack: "Source Code Pro", "Consolas", "Ubuntu Mono", monospace;
+
+:root {
+  --serif-font-stack: "Source Serif Pro", 'PT Serif', "Freight Text", "Georgia", "Charter", serif;
+  --sans-font-stack: "Source Sans Pro", 'PT Sans', "Helvetica Neue", "Helvetica", "Source Sans Pro", sans-serif;
+  --mono-font-stack: "Source Code Pro", 'PT Mono', "Source Code Pro", "Consolas", monospace;
+}
+
+
+/* $text-font-stack: "Libertinus Serif", "Linux Libertine", "Source Serif Pro", "Charter", "Georgia", serif; */
+/* $interface-font-stack: "Libertinus Sans", "Source San Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", "Roboto", "Oxygen", "Ubuntu", "Helvetica Neue", sans-serif; */
+$header-font-stack: "Fira Sans", "Libertinus Serif Display", $text-font-stack;
+/* $mono-font-stack: "Libertinus Mono", "Consolas", "Ubuntu Mono", monospace; */
+
+// Short vars for font-stack
+$tfs: $text-font-stack;
+$ifs: $interface-font-stack;
+$hfs: $header-font-stack;
+$mfs: $mono-font-stack;
+
+// This sets the line-length...
+$container-width: 1000px;
+
+:root {
+  // Sass interpolation does not preserve quotes, and interpolation is the only way to pass
+  // Sass variables to CSS custom properties. meta.inspect() is the recommended workaround:
+  // https://sass-lang.com/documentation/style-rules/declarations#custom-properties
+
+  --text-font-stack: var(--gh-font-body, #{meta.inspect($text-font-stack)});
+  --interface-font-stack: var(--gh-font-body, #{meta.inspect($interface-font-stack)});
+  --header-font-stack: var(--gh-font-heading, var(--interface-font-stack));
+  --mono-font-stack: var(--gh-font-body, #{meta.inspect($mono-font-stack)});
+
+  --interactive-color: #{$interactive-color};
+  --active-color: #{$active-color};
+
+  --primary-color: #{$primary-color};
+  // --primary-color: var(--ghost-accent-color):
+  --secondary-color:#{$secondary-color};
+  --tertiary-color: #{$tertiary-color};
+
+  --butler-color: #{$butler-color};
+  --bg-color: #{$bg-color};
+
+  --container-width: #{$container-width};
+}
+
+// TYPOGRAPHY VARIABLES
+$phi: 1.618;
+
+$line-height: $phi !default;
+// $font-size: 112.5 !default;
+// $font-base: 16 * ($font-size/100) !default;
+$font-base: 21 !default;
+$measure: $font-base * $line-height !default;
+$base-font-weight: 400 !default;
+$font-adjust-sm: (
+  $phi - 1
+);
+$font-adjust-md: (
+  $phi * 0.5
+);
+$font-adjust-lg: 1;
+$x-height-offset: 0.25rem;
+
+// TYPESCALE
+// ---------
+// Greek heading names and scale using base font-size
+// Created using https://gist.github.com/curiositry/6640ac2b6e99102d8a61
+//
+// Scale is Major Third: 18 * 1.25
+//
+// Pixel Values: 7.373, 9.216, 11.52, 14.4, 18, 22.5, 28.125, 35.156,
+// 43.945, 54.931, 68.664, 85.83, 107.288, 134.11, 167.638
+//
+// REM values: 0.41, 0.512, 0.64, 0.8, 1, 1.25, 1.563, 1.954,
+//          2.443, 3.054, 3.818, 4.773, 5.966, 7.458, 9.323
+
+// Output using Phi as our scale:
+// 0.146
+// 0.236
+// 0.382
+// 0.618
+// 1
+// 1.618
+// 2.618
+// 4.236
+// 6.854
+// 11.09
+// 17.944
+// 29.033
+// 46.975
+// 76.006
+// 122.978
+
+// A "pure" Golden Ratio typescale does not produce enough gradiation in size;
+// to improve usability, our typescale adds as few more weakly-golden sizes.
+
+$type-scale: (
+  timeless-tera: $font-base * pow($phi, 3),
+  timeless-giga: $font-base * $phi * 2,
+  timeless-mega: $font-base * $phi * 1.618,
+  timeless-alpha: $font-base * pow($phi, 1.618),
+  timeless-beta: $font-base * $phi,
+  timeless-gamma: $font-base * pow($phi, $phi/2),
+  timeless-delta: $font-base * pow($phi, 0.5),
+  timeless-epsilon: $font-base,
+  timeless-zeta: math.div($font-base, pow($phi, 0.618)),
+  ) !default;
+
+/* $type-scale: (
+    timeless-tera: 29.033,
+    timeless-giga: 17.944,
+    timeless-mega: 11.09,
+    timeless-alpha: $font-base * $phi * 2,
+    timeless-beta: $font-base * pow($phi, 1.5),
+    timeless-gamma: $font-base * $phi,
+    timeless-delta: $font-base * pow($phi, 0.5),
+    timeless-epsilon: $font-base,
+    timeless-zeta: math.div($font-base, pow($phi, 0.5)),
+) !default;
+ */
+// $type-scale: (
+//   timeless-tera: 29.033,
+//   timeless-giga: 17.944,
+//   timeless-mega: 11.09,
+//   timeless-alpha: 6.854,
+//   timeless-beta: 4.236,
+//   timeless-gamma: 2.618,
+//   timeless-delta: 1.618,
+//   timeless-epsilon: 1,
+//   timeless-zeta: 0.618,
+// ) !default;
+
+// $type-scale: (
+//   timeless-tera: 85.83,
+//   timeless-giga: 68.664,
+//   timeless-mega: 54.931,
+//   timeless-alpha: 43.945,
+//   timeless-beta: 35.156,
+//   timeless-gamma: 28.125,
+//   timeless-delta: 22.5,
+//   timeless-epsilon: 18,
+//   timeless-zeta: 14.4,
+// ) !default;
+
+// $type-scale: (
+//   timeless-tera: 4.773,
+//   timeless-giga: 3.818,
+//   timeless-mega: 3.054,
+//   timeless-alpha: 2.443,
+//   timeless-beta: 1.945,
+//   timeless-gamma: 1.563,
+//   timeless-delta: 1.25,
+//   timeless-epsilon: 1,
+//   timeless-zeta: 0.8,
+// ) !default;
+//
+// $type-scale: (
+//   timeless-tera: 85.83,
+//   timeless-giga: 68.664,
+//   timeless-mega: 54.931,
+//   timeless-alpha: 43.945,
+//   timeless-beta: 35.156,
+//   timeless-gamma: 28.125,
+//   timeless-delta: 22.5,
+//   timeless-epsilon: 18,
+//   timeless-zeta: 14.4,
+// ) !default;
+
+$type-headings: (
+  h1: timeless-alpha,
+  h2: timeless-beta,
+  h3: timeless-gamma,
+  h4: timeless-delta,
+  h5: timeless-epsilon,
+  h6: timeless-zeta,
+  ) !default;

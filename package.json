@@ -1,0 +1,126 @@
+{
+  "name": "third-sector",
+  "description": "A Ghost 6 theme for charities & non-profits.",
+  "demo": "http://third-sector.curiositry.com/",
+  "version": "0.0.1",
+  "engines": {
+    "ghost": ">=5.123.0"
+  },
+  "author": {
+    "name": "Curiositry",
+    "email": "info@automathic.org",
+    "url": "https://curiositry.com"
+  },
+  "config": {
+    "posts_per_page": 15,
+    "card_assets": true,
+    "image_sizes": {
+      "xxs": {
+        "width": 200
+      },
+      "xs": {
+        "width": 400
+      },
+      "s": {
+        "width": 600
+      },
+      "m": {
+        "width": 800
+      },
+      "l": {
+        "width": 1000
+      },
+      "xl": {
+        "width": 3000
+      }
+    },
+    "custom": {
+      "background_color": {
+        "type": "color",
+        "default": "#fdfdfd",
+        "description": "The background color for your site."
+      },
+      "header_font": {
+        "type": "select",
+        "options": [
+          "Modern sans-serif",
+          "Elegant serif",
+          "Timeless mono"
+        ],
+        "default": "Elegant serif"
+      },
+      "text_font": {
+        "type": "select",
+        "options": [
+          "Modern sans-serif",
+          "Elegant serif",
+          "Timeless mono"
+        ],
+        "default": "Elegant serif"
+      },
+      "welcome_mat_optin_cta": {
+        "type": "text",
+        "default": ""
+      },
+      "sidebar": {
+        "type": "boolean",
+        "default": false
+      },
+      "video_header": {
+        "type": "boolean",
+        "default": false
+      },
+      "video_header_source": {
+        "type": "text",
+        "default": false,
+        "description": "Upload a 30s high-resolution video, and put the URL here, for a fullscreen video header on the homepage."
+      },
+      "video_header_webm_source": {
+        "type": "text",
+        "default": false,
+        "description": "WEBM version of video above (to save bandwidth for modern browsers)"
+      },
+      "video_header_small_source": {
+        "type": "text",
+        "default": false,
+        "description": "A lower-resolution export of the first video (~720p rather than 4k)"
+      },
+      "video_header_small_webm_source": {
+        "type": "text",
+        "default": false,
+        "description": "A lower resolution export of the WEBM version of the header video"
+      },
+      "video_header_poster_image": {
+        "type": "image",
+        "default": false,
+        "description": "Upload poster image (min 3000px wide) to show fullscreen while video header loads."
+      },
+      "dropcaps": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show initial dropcaps. Override on a post-by-post basis with internal tags #dropcap and #no-dropcap"
+      }
+    }
+  },
+  "gpm": {
+    "type": "theme",
+    "categories": [
+      "Featureful",
+      "Responsive",
+      "Ghost 6",
+      "Charity",
+      "Non-profit",
+      "Typographic"
+    ]
+  },
+  "keywords": [
+    "responsive",
+    "ghost",
+    "theme",
+    "ghost-theme"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://git.sr.ht/~curiositry/third-sector-ghost-theme.git"
+  }
+}

@@ -1,0 +1,15 @@
+<header  class="site-header video-header" id="video-header">
+
+  <video class="mt0" src="{{@custom.video_header_source}}" poster="{{img_url @custom.video_header_poster_image size="xl" format="avif"}}" playsinline autoplay muted loop >
+    <source src="{{@custom.video_header_source}}" type="video/mp4">
+    <source src="{{@custom.video_header_webm_source}}" type="video/webm">
+    <source src="{{@custom.video_header_small_source}}" type="video/webm">
+    <source src="{{@custom.video_header_small_webm_source}}" type="video/webm">
+  </video>
+
+</header>
+<div class="wrapper">
+
+<nav class="site-navigation">
+  {{navigation}}
+</nav>

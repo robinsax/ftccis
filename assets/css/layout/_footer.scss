@@ -1,0 +1,30 @@
+.site-footer {
+  text-align: center;
+  width: 100%;
+}
+
+.site-footer .container {
+  padding: 0;
+  background: var(--background-color, $bg-color);
+}
+
+.site-footer nav {
+  font-size: small;
+  @extend .fancy-border;
+  text-align: center;
+  background: $fallback-bg-color;
+  grid-template-columns: 1fr;
+
+  @include bp(md) {
+    padding: 1em 0.5em;
+
+    li {
+      border: none;
+      margin-left: 0;
+    }
+  }
+}
+
+.site-footer__attribution {
+  display: block;
+}

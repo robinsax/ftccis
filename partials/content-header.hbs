@@ -1,0 +1,28 @@
+<header style="background-image: url('{{img_url @site.cover_image size="l"}}');background-image: image-set('{{img_url @site.cover_image size="l" format="avif"}} type('image/avif')   1x',background-image: image-set('{{img_url @site.cover_image size="xl" format="avif"}} type('image/avif') 2x''{{img_url @site.cover_image size="s" format="avif"}} type('image/avif') 600w');" class="main-header" id="main-header">
+<div class="container">
+
+  {{#if @site.logo}}
+    <div class="main-header__logo">
+      <a href="{{@site.url}}">
+        <img src="{{img_url @site.logo}}" srcset="{{img_url @site.logo format="avif" size="xxs"}} 200w {{img_url @site.logo format="avif" size="xs"}} 400w {{img_url @site.logo format="avif" size="s"}} 600w" alt="{{@site.title}} Logo" />
+      </a>
+    </div>
+  {{else}}
+  <div class="main-header__text-container">
+    <h1 class="main-header__blog-title">
+      <a href="{{@site.url}}">{{@site.title}}</a>
+    </h1>
+    <h3 class="main-header__blog-description">
+      {{@site.description}}
+    </h3>
+  </div>
+  {{/if}}
+
+  <nav>
+    {{navigation}}
+  </nav>
+
+  <div hidden class="notification-area" id="notifications">
+  </div>
+</div>
+</header>
