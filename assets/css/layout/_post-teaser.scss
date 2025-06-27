@@ -9,7 +9,6 @@
 .post-template main.container,
 .page-template main.container {
   @extend .fancy-border;
-  border: 2px solid white; //var(--background-color, $bg-color);
   /* border-top: 10em solid white; */
   position: relative;
   top: -4px;

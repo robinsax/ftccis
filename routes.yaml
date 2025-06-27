@@ -1,11 +1,100 @@
 routes:
+  /: home
+  /the-childrens-forest/childrens-forest-historical-timeline/:
+    template: page
+    data: page.childrens-forest-historical-timeline
+  /about-ftccis/faq/:
+    template: page
+    data: page.faq
+  /about-ftccis/brochure/:
+    template: page
+    data: page.brochure
+  /about-ftccis/financial-statements/:
+    template: page
+    data: page.financial-statements
+  /about-ftccis/charitable-status/:
+    template: page
+    data: page.charitable-status
+  /about-ftccis/mission-vision-and-values/:
+    template: page
+    data: page.mission-vision-and-values
+  /about-ftccis/contact-us/:
+    template: page
+    data: page.contact-us
+  /about-ftccis/directors/:
+    template: page
+    data: page.directors
+  /about-ftccis/ftccis-constitution/:
+    template: page
+    data: page.ftccis-constitution
+  /youth-initiatives/seamus-summers-youth-photographer/:
+    template: page
+    data: page.seamus-summers-youth-photographer
+  /youth-initiatives/guardians-of-the-childrens-forest/:
+    template: page
+    data: page.guardians-of-the-childrens-forest
+  /youth-initiatives/education-research/kids-nature-riddles-haikus/:
+    template: page
+    data: page.kids-nature-riddles-haikus
+  /youth-initiatives/education-research/spring-2020-covid-family-actvities/:
+    template: page
+    data: page.spring-2020-covid-family-actvities
+  /youth-initiatives/artists-journey/:
+    template: page
+    data: page.artists-journey
+  /youth-initiatives/forest-alphabet-saltspring-school-tour/:
+    template: page
+    data: page.forest-alphabet-saltspring-school-tour
+  /youth-initiatives/childrens-forest-rap/:
+    template: page
+    data: page.childrens-forest-rap
+  /research/species-inventory/:
+    template: page
+    data: page.species-inventory
+  /forest-alphabet-book/purchase/:
+    template: page
+    data: page.purchase
+  /forest-alphabet-book/the-forest-alphabet/:
+    template: page
+    data: page.the-forest-alphabet
+  /forest-alphabet-book/thank-you/:
+    template: page
+    data: page.thank-you
+  /videos/video-documentary/:
+    template: page
+    data: page.video-documentary
+  /videos/childrens-forest-video/:
+    template: page
+    data: page.childrens-forest-video
+  /videos/photo-galleries/:
+    template: page
+    data: page.photo-galleries
 
 collections:
-  /:
-    permalink: /{slug}/
-    template:
-      - index
+  /videos/:
+    permalink: /videos/{slug}/
+    filter: primary_tag:videos
+
+  /the-childrens-forest/:
+    permalink: /the-childrens-forest/{slug}/
+    filter: primary_tag:the-childrens-forest
+
+  /youth-initiatives/:
+    permalink: /youth-initiatives/{slug}/
+    filter: primary_tag:youth-initiatives
+
+  /youth-initiatives/education-research/:
+    permalink: /youth-initiatives/{slug}/
+    filter: primary_tag:education-research
+
+  /research/:
+    permalink: /research/{slug}/
+    filter: primary_tag:research
+
+  /news-updates/:
+    permalink: /news/{slug}/
+    template: index
 
 taxonomies:
-  tag: /tag/{slug}/
-  author: /author/{slug}/
+  tag: /news/tag/{slug}/
+  author: /news/author/{slug}/

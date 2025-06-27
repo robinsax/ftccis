@@ -23,16 +23,7 @@ body .wrapper {
 }
 
 body:has(.video-header) .wrapper {
-  /* grid-template-rows: calc(100vw + auto) 1fr auto; */
-  grid-template-rows: 100vmin auto 1fr auto;
-
-  @include bp(lg) {
-    grid-template-rows: auto auto 1fr auto;
-  }
-
-  /* grid-template-areas: "left-nav nav right-nav" */
-  /* "left-sidebar main right-sidebar" */
-  /* "left-footer footer right-footer"; */
+  grid-template-rows: auto auto 1fr auto;
 }
 
 main,

@@ -1,0 +1,19 @@
+<div class="ftccis-banner">
+    <img class="ftccis-banner-image" src="/assets/img/banner.png" />
+    <div class="ftccis-banner-image-spacer"></div>
+</div>
+<div class="ftccis-bannerless-spacer" style="display: none;"></div>
+
+<script>
+    const bannerless = [
+        '/about-ftccis/contact-us/',
+        '/donate/',
+        '/forest-alphabet-book/purchase/',
+        '/forest-alphabet-book/thank-you/',
+        '/forest-alphabet-book/the-forest-alphabet/'
+    ];
+    if (bannerless.includes(window.location.pathname)) {
+        document.querySelector('.ftccis-banner').setAttribute('style', 'display: none;');
+        document.querySelector('.ftccis-bannerless-spacer').setAttribute('style', 'display: block;');
+    }
+</script>

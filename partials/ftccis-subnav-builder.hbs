@@ -1,0 +1,98 @@
+<script>
+    function findSubnav() {
+        for (var i = 0; i < window.ftccisSubnav.length; i++) {
+            for (var j = 0; j < window.ftccisSubnav[i].length; j++) {
+                var subnavItem = window.ftccisSubnav[i][j];
+                if (typeof subnavItem[0] != 'string') {
+                    for (var k = 0; k < subnavItem.length; k++) {
+                        if (subnavItem[k][0] == window.location.pathname) {
+                            return window.ftccisSubnav[i];
+                        }
+                    }
+                } else {
+                    if (subnavItem[0] == window.location.pathname) {
+                        return window.ftccisSubnav[i];
+                    }
+                }
+            }
+        }
+    }
+
+    function renderItemContent(content) {
+        if (content.length == 1) {
+            return '<span class="item-content">' + content[0] + '</span>';
+        } else {
+            if (typeof content[0] == 'string') {
+                return '<span class="item-content">' + content[0] + ' <span>' + content[1][0] + '</span></span> ';
+            }
+            else {
+                return '<span class="item-content"><span>' + content[0][0] + '</span> ' + content[1] + '</span> ';
+            }
+        }
+    }
+
+    function buildItems(items, container, makeMores) {
+        for (var i = 0; i < items.length; i++) {
+            if (typeof items[i][0] != 'string') {
+                if (!makeMores) {
+                    buildItems(items[i], container, makeMores);
+                    continue;
+                }
+
+                const more = document.createElement('a');
+                more.className = 'ftccis-page-subnav-more';
+                more.innerHTML = renderItemContent(['More &#9660;']);
+                more.setAttribute('href', '#');
+                container.appendChild(more);
+
+                const list = document.createElement('div');
+                list.className = 'ftccis-page-subnav-more-list';
+                more.appendChild(list);
+
+                var anyActive = false;
+                for (var j = 0; j < items[i].length; j++) {
+                    var active = window.location.pathname == items[i][j][0];
+                    anyActive = anyActive || active;
+
+                    var navItem = document.createElement('a');
+                    navItem.className = 'ftccis-page-subnav-more-item ' + (active ? ' active' : '');
+                    navItem.innerHTML = renderItemContent(items[i][j][1]);
+                    navItem.setAttribute('href', items[i][j][0]);
+                    list.appendChild(navItem);
+                }
+
+                if (anyActive) {
+                    more.className += ' active';
+                }
+            } else if (items[i][1] != null) {
+                var navItem = document.createElement('a');
+                navItem.className = 'ftccis-page-subnav-item ' + (window.location.pathname == items[i][0] ? ' active' : '');
+                navItem.innerHTML = renderItemContent(items[i][1]);
+                navItem.setAttribute('href', items[i][0]);
+                container.appendChild(navItem);
+            }
+        }
+    }
+
+    var subnav = findSubnav();
+    if (subnav) {
+        var headerMount = document.querySelector('.page__header');
+        if (headerMount) {
+            var container = document.createElement('div');
+            container.className = 'ftccis-page-subnav';
+
+            buildItems(subnav, container, true);
+
+            headerMount.appendChild(container);
+        }
+    }
+
+    for (var i = 0; i < window.ftccisSubnav.length; i++) {
+        var container = document.createElement('div');
+        container.className = 'ftccis-page-subnav';
+
+        buildItems(window.ftccisSubnav[i], container, false);
+
+        document.querySelector('.ftccis-footer-subnav').appendChild(container);
+    }
+</script>

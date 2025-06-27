@@ -2,6 +2,15 @@
 @use "sass:math";
 @use "sass:meta";
 
+$hand-font: "Shadows Into Light", serif;
+$serif-font: "DM Serif Text", serif;
+$serif-body-font: "Merriweather", serif;
+$sans-font: "Cal Sans", sans-serif;
+
+$brand-color: #2a5232;
+$brand-dark-color: #1e3f25;
+$brand-light-color: #afcfb5;
+
 // VARIABLES
 // ---------
 // Here we find variables for the theme colours, font stacks, and more
@@ -20,11 +29,11 @@ $active-color: var(--active-color, $fallback-active-color);
 // $active-color: #ff5335;
 
 // The three main colours
-$fallback-primary-color: #133308;
+$fallback-primary-color: $brand-color;
 $primary-color: var(--primary-color, $fallback-primary-color);
-$fallback-secondary-color: #775533;
+$fallback-secondary-color: $brand-color;
 $secondary-color: var(--secondary-color, $fallback-secondary-color);
-$fallback-tertiary-color: #aab98a;
+$fallback-tertiary-color: $brand-light-color;
 $tertiary-color: var(--tertiary-color, $fallback-tertiary-color);
 // $primary-color: #152a38;
 // $secondary-color: #29435c;
@@ -45,25 +54,25 @@ $butler-color: "var(--butler-color, #{$fallback-butler-color})";
 
 // Off-white background color
 $fallback-bg-color: #fdfdfd;
-$bg-color: var(--background-color, $fallback-bg-color);
+$bg-color: $primary-color;
 
 // Some nice default font stacks for serif body text,
 // interface elements like menues and so on, headers, and code.
-$text-font-stack: "Source Serif Pro", "Charter", "Georgia", serif;
-$interface-font-stack: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", "Roboto", "Oxygen", "Ubuntu", "Helvetica Neue", sans-serif;
+$text-font-stack: $serif-font;
+$interface-font-stack: $sans-font;
 /* $header-font-stack: $text-font-stack; */
-$mono-font-stack: "Source Code Pro", "Consolas", "Ubuntu Mono", monospace;
+$mono-font-stack: $sans-font;
 
 :root {
-  --serif-font-stack: "Source Serif Pro", 'PT Serif', "Freight Text", "Georgia", "Charter", serif;
-  --sans-font-stack: "Source Sans Pro", 'PT Sans', "Helvetica Neue", "Helvetica", "Source Sans Pro", sans-serif;
-  --mono-font-stack: "Source Code Pro", 'PT Mono', "Source Code Pro", "Consolas", monospace;
+  --serif-font-stack: $serif-font;
+  --sans-font-stack: $sans-font;
+  --mono-font-stack: $sans-font;
 }
 
 
 /* $text-font-stack: "Libertinus Serif", "Linux Libertine", "Source Serif Pro", "Charter", "Georgia", serif; */
 /* $interface-font-stack: "Libertinus Sans", "Source San Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", "Roboto", "Oxygen", "Ubuntu", "Helvetica Neue", sans-serif; */
-$header-font-stack: "Fira Sans", "Libertinus Serif Display", $text-font-stack;
+$header-font-stack: $sans-font;
 /* $mono-font-stack: "Libertinus Mono", "Consolas", "Ubuntu Mono", monospace; */
 
 // Short vars for font-stack
@@ -82,7 +91,7 @@ $container-width: 1000px;
 
   --text-font-stack: var(--gh-font-body, #{meta.inspect($text-font-stack)});
   --interface-font-stack: var(--gh-font-body, #{meta.inspect($interface-font-stack)});
-  --header-font-stack: var(--gh-font-heading, var(--interface-font-stack));
+  --header-font-stack: $header-font-stack;
   --mono-font-stack: var(--gh-font-body, #{meta.inspect($mono-font-stack)});
 
   --interactive-color: #{$interactive-color};

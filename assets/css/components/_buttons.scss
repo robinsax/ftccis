@@ -20,7 +20,6 @@
 
     &:hover {
       background-color: $secondary-color;
-      background-image: linear-gradient(to bottom right, $secondary-color, color.adjust($fallback-secondary-color, $hue: -25%, $space: hsl));
       color: $bg-color !important;
       border: 1px solid $primary-color;
       box-shadow: 0 0 ($phi - 1) + rem -0.15rem $primary-color inset;

@@ -1,15 +1,29 @@
 {
-  "name": "third-sector",
-  "description": "A Ghost 6 theme for charities & non-profits.",
-  "demo": "http://third-sector.curiositry.com/",
+  "type": "module",
+  "name": "ftccis",
+  "description": "FTCCIS theme",
   "version": "0.0.1",
   "engines": {
     "ghost": ">=5.123.0"
   },
   "author": {
-    "name": "Curiositry",
-    "email": "info@automathic.org",
-    "url": "https://curiositry.com"
+    "name": "FTCCIS",
+    "email": "robinsaxifrage@live.ca"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/robinsax/ftccis.git"
+  },
+  "scripts": {
+    "update": "node index.js",
+    "build": "node index.js --build",
+    "serve": "node test-serve.js"
+  },
+  "devDependencies": {
+    "@tryghost/admin-api": "1.13.17",
+    "express": "^5.1.0",
+    "node-zip": "^1.1.1",
+    "sass": "^1.89.2"
   },
   "config": {
     "posts_per_page": 15,
@@ -68,26 +82,26 @@
       },
       "video_header": {
         "type": "boolean",
-        "default": false
+        "default": true
       },
       "video_header_source": {
         "type": "text",
-        "default": false,
+        "default": "https://childrensforest.mymagic.page/content/media/2025/05/2025-05-07-FTCIS-Video-Header---1080p.mp4",
         "description": "Upload a 30s high-resolution video, and put the URL here, for a fullscreen video header on the homepage."
       },
       "video_header_webm_source": {
         "type": "text",
-        "default": false,
+        "default": "https://childrensforest.mymagic.page/content/media/2025/05/2025-05-07-FTCCIS-Video-Header---4K.webm",
         "description": "WEBM version of video above (to save bandwidth for modern browsers)"
       },
       "video_header_small_source": {
         "type": "text",
-        "default": false,
+        "default": "https://childrensforest.mymagic.page/content/media/2025/05/2025-05-07-FTCCIS-Video-Header---480p.mp4",
         "description": "A lower-resolution export of the first video (~720p rather than 4k)"
       },
       "video_header_small_webm_source": {
         "type": "text",
-        "default": false,
+        "default": "https://childrensforest.mymagic.page/content/media/2025/05/2025-05-07-FTCCIS-Video-Header---720p.webm",
         "description": "A lower resolution export of the WEBM version of the header video"
       },
       "video_header_poster_image": {
@@ -101,26 +115,5 @@
         "description": "Show initial dropcaps. Override on a post-by-post basis with internal tags #dropcap and #no-dropcap"
       }
     }
-  },
-  "gpm": {
-    "type": "theme",
-    "categories": [
-      "Featureful",
-      "Responsive",
-      "Ghost 6",
-      "Charity",
-      "Non-profit",
-      "Typographic"
-    ]
-  },
-  "keywords": [
-    "responsive",
-    "ghost",
-    "theme",
-    "ghost-theme"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "https://git.sr.ht/~curiositry/third-sector-ghost-theme.git"
   }
 }

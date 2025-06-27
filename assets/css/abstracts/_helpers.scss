@@ -184,7 +184,6 @@ a:has(> img):active {
 }
 
 .fancy-border {
-  border: 2px solid white; //var(--background-color, $bg-color);
   /* outline: 3px solid white; // */
   box-shadow: 0 0 0 2px var(--background-color, $bg-color) inset;
 

@@ -31,22 +31,8 @@ body {
   background: $fallback-bg-color;
 }
 
-// Because grid layout is controlling the width and centering
-body>.container:not(footer) {
-  margin-left: initial;
-  margin-right: initial;
-}
-
 a {
-  border-bottom: 1px solid $tertiary-color;
   text-decoration: none;
-  color: $interactive-color;
-  transition: color, 0.2s;
-
-  &:hover {
-    border-bottom: 2px solid $tertiary-color;
-    color: $active-color;
-  }
 }
 
 // So nobody gets their hopes up

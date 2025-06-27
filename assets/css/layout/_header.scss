@@ -57,28 +57,6 @@ body:has(.video-header) .site-navigation {
   grid-area: nav;
 
   position: relative;
-
-  @include bp(lg) {
-    position: fixed;
-  }
-
-  @include bp(mbl) {
-    /* margin-top: 100vw; */
-  }
-
-  &::before {
-    @include bp(mbl) {
-      content: "";
-      width: 100dvw;
-      height: 100vh;
-      position: absolute;
-      top: 0;
-      left: 0;
-      top: calc(-100vh + 3em);
-      top: -100vmin;
-      z-index: -1;
-    }
-  }
 }
 
 .video-header__logo {
@@ -99,7 +77,6 @@ body:has(.video-header) .site-navigation {
 
 html:has(.video-header),
 body:has(.video-header) {
-  height: 100%;
   overflow-x: hidden;
 }
 
@@ -109,23 +86,6 @@ body:has(.video-header) main {
 
   position: relative;
   max-width: 100vw;
-
-  @include bp(lg) {
-    margin-top: 100vh;
-  }
-
-  &::before {
-    @include bp(lg) {
-      content: "";
-      width: 100svw;
-      height: 100vh;
-      position: absolute;
-      top: 0;
-      left: 0;
-      top: -100vh;
-      z-index: 0;
-    }
-  }
 }
 
 body:has(.video-header) .site-footer {
@@ -140,9 +100,4 @@ body:has(.video-header) .site-footer {
     margin: 0 auto;
     padding: 1em 0;
   }
-}
-
-body:has(.video-header) .homepage-content {
-  z-index: 3;
-  position: relative;
 }
