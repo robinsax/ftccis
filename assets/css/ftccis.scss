@@ -129,6 +129,15 @@ button.btn {
     margin-top: 0px !important;
 }
 
+.post-template {
+    .post__meta,
+    .post__content {
+        margin: 0 -2rem;
+        padding: 2rem;
+        background-color: #ffffff;
+    }
+}
+
 .kg-signup-card-form {
     button {
         position: relative;
