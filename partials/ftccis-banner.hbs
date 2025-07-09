@@ -1,5 +1,10 @@
 <div class="ftccis-banner">
-    <img class="ftccis-banner-image" src="/assets/img/banner.png" />
+    <script>
+        var banners = ['a', 'b', 'c', 'd', 'e', 'f'];
+        var banner = banners[Math.floor(Math.random() * banners.length)];
+
+        document.write('<img class="ftccis-banner-image" src="/assets/img/banner_' + banner + '.jpg" />');
+    </script>
     <div class="ftccis-banner-image-spacer"></div>
 </div>
 <div class="ftccis-bannerless-spacer" style="display: none;"></div>

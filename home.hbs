@@ -4,16 +4,19 @@
 
 <main class="content post-list" id="content">
 	<div class="ftccis-home-onfold">
-		<span class="ftccis-hand">Imagine...</span>
-		<h1 class="ftccis-emph">a <span>Forest</span> in trust to the <span>Children</span></h1>
+		<span id="onfold-a" class="ftccis-hand">
+			<span>Imagine...</span>
+		</span>
+		<h1 id="onfold-b" class="ftccis-emph">
+			<span>a</span>&nbsp;<span class="emph">Forest</span>&nbsp;<span>in</span>&nbsp;<span>trust</span>&nbsp;<span>to</span>&nbsp;<span>the</span>&nbsp;<span class="emph">Children</span>
+		</h1>
+		<img id="onfold-img" src="/assets/img/caret-down.svg"/>
 	</div>
 	<article class="homepage-content">
 		<div class="ftccis-decor"></div>
 		{{#get "pages" slug="home" as |intro|}}
 			{{#intro}}
-				<div class="container">
-					{{content}}
-				</div>
+				{{content}}
 			{{/intro}}
 		{{/get}}
 	</article>

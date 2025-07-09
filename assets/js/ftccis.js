@@ -44,6 +44,7 @@ for (var i = 0; i < quotes.length; i++) {
 
 // Setup fancy presentations.
 if (window.location.pathname == '/') {
+    // Decor.
     function update() {
         var content = document.querySelector('.homepage-content');
         var decor = document.querySelector('.ftccis-decor');
@@ -53,7 +54,67 @@ if (window.location.pathname == '/') {
     };
     window.addEventListener('scroll', update);
     window.addEventListener('resize', update);
+    setInterval(update, 200);
     update();
+
+    // Onfold reveal.
+    var onfoldImg = document.querySelector('#onfold-img');
+    var imgState = false;
+    function toggleOpacity() {
+        imgState = !imgState;
+        if (window.scrollY > 50) imgState = true;
+
+        onfoldImg.setAttribute(
+            'style',
+            'opacity: ' + (imgState ? 1 : 0.5) + ';' + 'top: ' + (imgState ? 0 : 10) + 'px'
+        );
+        setTimeout(toggleOpacity, imgState ? 2000 : 700);
+    }
+
+    var onfoldEls = [document.querySelector('#onfold-a'), document.querySelector('#onfold-b')];
+    var i = 0;
+    var j = 0;
+    var speed = 300;
+    function typeOnfold() {
+        if (j >= onfoldEls[i].children.length) {
+            j = 0;
+            i++;
+            if (i >= onfoldEls.length) {
+                setTimeout(toggleOpacity, 1000);
+                return;
+            }
+
+            setTimeout(typeOnfold, speed * 3);
+            return;
+        }
+
+        onfoldEls[i].children[j].setAttribute('style', 'opacity: 1;');
+
+        j++;
+        setTimeout(typeOnfold, speed);
+    }
+    setTimeout(typeOnfold, 1000);
+
+    // Leaders.
+    var leaders = document.querySelectorAll('.ftccis-home-leader');
+    function updateLeaders() {
+        for (var i = 0; i < leaders.length; i++) {
+            var leader = leaders[i];
+            var rect = leader.getBoundingClientRect();
+            var visible = rect.top < (window.innerHeight - 200);
+            if (visible) {
+                leader.setAttribute('style', 'left: 0px; right: 0px; opacity: 1;');
+            }
+            else {
+                leader.removeAttribute('style');
+            }
+        }
+    }
+
+    window.addEventListener('scroll', updateLeaders);
+    window.addEventListener('resize', updateLeaders);
+    setInterval(updateLeaders, 200);
+    updateLeaders();
 }
 else {
     function update () {
