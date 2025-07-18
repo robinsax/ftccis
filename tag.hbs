@@ -5,29 +5,9 @@
 {{! the main content container }}
 <main class="content">
 
-  <section class="tag-info container fancy-border mt0">
-
-    {{#if tag.feature_image}}
-      <img class="tag-info__image" src="{{tag.feature_image}}" alt="Image for {{tag.name}} tag" />
-    {{/if}}
-
-    <br><br>
-
-    <span class="tag-info__intro">Posts Tagged:</span>
-    <h1 class="tag-info__name">{{tag.name}}</h1>
-
-    <p class="tag-info__description">
-      {{tag.description}} Subscribe to this  tag’s <a href="{{@site.url}}/tag/{{tag.slug}}/rss/">RSS feed</a> to get new {{tag.name}} posts as they’re written.
-    </p>
-
-    <span class="tag-info__meta">
-      {{plural pagination.total empty='There are no articles with this tag … how did you find it?!' singular='A <strong>% post</strong> collection:' plural='A <strong>% post</strong> collection:'}}
-       </span>
-    </span>
-
-    <br><br>
-  </section>
-  <br>
+  <header class="page__header">
+    <h1 class="page__title">Recent News: {{ tag.name }}</h1>
+  </header>
 
     {{> "loop"}}
 </main>

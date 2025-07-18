@@ -154,4 +154,43 @@ else {
     window.addEventListener('scroll', update);
     window.addEventListener('resize', update);
     update();
+
+    function alphabetBook() {
+        var el = document.querySelector('#alphabet-img');
+        if (!el) return;
+
+        var next = document.querySelector('#alphabet-next');
+        var prev = document.querySelector('#alphabet-prev');
+
+        var pageI = 0;
+        function updateImage() {
+            el.src = '/assets/img/alphabet/' + (pageI + 1) + '.jpg';
+
+            if (pageI >= 73) {
+                next.setAttribute('class', 'disabled');
+            }
+            else {
+                next.setAttribute('class', '');
+            }
+
+            if (pageI <= 0) {
+                prev.setAttribute('class', 'disabled');
+            }
+            else {
+                prev.setAttribute('class', '');
+            }
+        }
+
+        next.addEventListener('click', () => {
+            if (next.getAttribute('class') == 'disabled') return;
+            pageI++;
+            updateImage();
+        });
+        prev.addEventListener('click', () => {
+            if (prev.getAttribute('class') == 'disabled') return;
+            pageI--;
+            updateImage();
+        });
+    }
+    alphabetBook();
 }

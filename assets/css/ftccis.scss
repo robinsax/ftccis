@@ -63,18 +63,55 @@ blockquote {
     }
 }
 
+figcaption {
+    padding-top: 0px;
+}
+
+.kg-file-card-container {
+    border: none !important;
+    background-color: $footer-color !important;
+    color: #ffffff !important;
+    font-family: $sans-font !important;
+
+    .kg-file-card-icon {
+        background-color: $footer-light-text-color !important;
+    }
+}
+
 input,
 textarea {
     font-family: $serif-font !important;
     font-weight: normal !important;
 }
 
-.post-list {
+.post-list,
+.tag-template {
     .pagination {
-        background-color: #ffffff;
         padding: 20px;
         display: inline-block;
         vertical-align: top;
+        color: #ffffff;
+
+        a {
+            display: inline-block;
+            vertical-align: middle;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 0px 10px;
+            font-family: $sans-font;
+            background-color: $footer-color;
+            color: #ffffff;
+        }
+    }
+}
+
+.page__header {
+    max-width: var(--container-width);
+    margin: 0px auto;
+
+    .page__title {
+        margin-top: 0px !important;
+        color: #ffffff !important;
     }
 }
 
@@ -127,6 +164,22 @@ button.btn {
 
 .post-teaser__text-container {
     margin-top: 0px !important;
+}
+
+.post__meta {
+    display: none !important;
+}
+
+#main-header {
+    display: none !important;
+}
+
+.post-teaser {
+    box-shadow: none !important;
+
+    .post-teaser__meta {
+        display: none !important;
+    }
 }
 
 .post-template {
@@ -634,8 +687,7 @@ button.btn {
 }
 
 .ftccis-donate-group {
-    display: inline-block;
-    vertical-align: top;
+    margin: 0px auto;
     width: calc(50% - 55px);
     text-align: center;
     padding: 20px;
@@ -979,6 +1031,39 @@ button.btn {
             .kg-signup-card-text {
                 padding-left: 0px !important;
                 padding-right: 0px !important;
+            }
+        }
+    }
+}
+
+.ftccis-alphabet {
+    padding: 20px;
+
+    #alphabet-img {
+        width: 100%;
+        max-width: 600px;
+        display: block;
+        margin: 0px auto;
+    }
+
+    .ftccis-alphabet-nav {
+        padding-top: 10px;
+        text-align: center;
+
+        div {
+            cursor: pointer;
+            display: inline-block;
+            vertical-align: top;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px 10px;
+            background-color: $brand-color;
+            color: #ffffff;
+            font-family: $sans-font;
+            font-size: 18px;
+
+            &.disabled {
+                visibility: hidden;
             }
         }
     }
